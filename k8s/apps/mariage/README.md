@@ -95,4 +95,4 @@ Restores in place, into the running database: the dump replaces every table, the
 
 ## Deploying a new version
 
-The app's CI pushes `ghcr.io/paulintrognon/mariage:sha-<commit>` on every push to its `main`. Deploying is changing that tag in `deployment.yaml` (twice: the init container and the app container must run the same version) and merging. The pod is stopped, the migrations run, then the new version starts: a few seconds of downtime.
+A `v<version>` tag in the app's repo makes its CI push `ghcr.io/paulintrognon/mariage:<version>`, then open a PR here (as `paulin-infra-bot`) changing that tag in `deployment.yaml`, twice: the init container and the app container must run the same version. Merging that PR deploys it. The pod is stopped, the migrations run, then the new version starts: a few seconds of downtime.

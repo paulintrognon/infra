@@ -184,8 +184,8 @@ Every app should show `Synced` and `Healthy` (or check https://argocd.paulintrog
 ### Update an app's image
 
 1. Publish the new image: push a `v*` tag in the app's repo. Its `publish.yaml` workflow builds and pushes the image to GHCR.
-2. Bump `image:` in `k8s/apps/<app>/deployment.yaml` and merge it to `main`. Apps with a `bump-infra` job (plouf-plouf) open this PR automatically; for the others, commit and push it yourself.
-3. Argo CD picks up the change within ~3 minutes and does a zero-downtime rolling update. Follow it with:
+2. Bump `image:` in `k8s/apps/<app>/deployment.yaml` and merge it to `main`. Apps with a `bump-infra` job (plouf-plouf, mariage) open this PR automatically; for the others, commit and push it yourself.
+3. Argo CD picks up the change within ~3 minutes and rolls it out: a zero-downtime rolling update, except for apps using `strategy: Recreate` (mariage), which stop the old pod first, a few seconds of downtime. Follow it with:
 
 ```bash
 kubectl rollout status deploy/<app>
